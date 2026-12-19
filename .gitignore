@@ -1,0 +1,6 @@
+*.bin
+*.blend1
+dist/
+node_modules/
+.codex/
+chat_files/
