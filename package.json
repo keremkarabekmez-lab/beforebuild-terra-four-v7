@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/make-single-file.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node tests/smoke.mjs"
   },

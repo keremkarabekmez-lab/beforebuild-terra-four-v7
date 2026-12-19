@@ -13,6 +13,7 @@ npm test
 ```
 
 `BeforeBuild_V68_BACKUP.html` korunmuş V6.8 HTML yedeğidir. `index.html` aktif V7 giriş dosyasıdır.
+`npm run build`, ayrıca Three.js kodu HTML içine gömülü tek dosyalı `dist/BeforeBuild_Terra_Four_V7.html` çıktısını üretir.
 Terra_Four_V68.blend dosyasında üstteki sahne listesinden beş mekân arasında geçiş yapın. Kamera görünümü için Numpad 0, Cycles render için F12 kullanın. Malzemeye göre gruplanan parçaları düzenleme modunda L ile seçebilirsiniz.
 
 ## Yeniden üretim
