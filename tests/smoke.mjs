@@ -27,5 +27,6 @@ assert.match(engine, /SRGBColorSpace/);
 assert.match(engine, /shadowMap/);
 assert.match(engine, /RoomEnvironment/);
 assert.match(engine, /Reflector/);
+assert.match(engine, /archviz-loading/);
 
 console.log('BeforeBuild V7 smoke checks passed');

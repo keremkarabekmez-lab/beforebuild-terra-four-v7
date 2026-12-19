@@ -6,6 +6,13 @@ export class TerraThreeEngine {
   constructor(canvas) {
     this.sourceCanvas = canvas;
     this.viewport = canvas.closest('.viewport');
+    this.loading = document.createElement('div');
+    this.loading.id = 'archviz-loading';
+    this.loading.className = 'archviz-loading';
+    this.loading.setAttribute('role', 'status');
+    this.loading.setAttribute('aria-live', 'polite');
+    this.loading.innerHTML = '<span></span><b>Terra Four hazırlanıyor</b><small>Modeller ve ışıklandırma yükleniyor</small>';
+    this.viewport.appendChild(this.loading);
     this.engineCanvas = document.createElement('canvas');
     this.engineCanvas.id = 'terra-three-view';
     this.engineCanvas.setAttribute('aria-label', 'Terra Four 3D görünümü');
@@ -26,6 +33,12 @@ export class TerraThreeEngine {
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.domElement.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      window.__terraThreeAvailable = false;
+      this.loading?.remove();
+      this.showFallback(canvas);
+    });
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xcbdbe1);
@@ -58,6 +71,13 @@ export class TerraThreeEngine {
     this.animate();
   }
 
+  showFallback(canvas) {
+    this.renderer?.domElement?.remove();
+    canvas.style.display = 'block';
+    const status = document.querySelector('#status');
+    if (status) status.textContent += ' · Render bağlamı kesildi: V6.8 uyumluluk motoru devrede';
+  }
+
   bindLegacyInput(sourceCanvas) {
     const forward = (event) => {
       const type = event.type === 'pointerleave' ? 'pointercancel' : event.type;
@@ -69,7 +89,7 @@ export class TerraThreeEngine {
         pointerType: event.pointerType
       }));
     };
-    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture']) {
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) {
       this.engineCanvas.addEventListener(type, forward);
     }
     this.engineCanvas.addEventListener('wheel', (event) => {
@@ -235,5 +255,20 @@ export class TerraThreeEngine {
     this.syncCamera();
     this.syncLighting();
     this.renderer.render(this.scene, this.camera);
+    if (this.loading && this.world.getObjectByName('legacyArchitecture')) {
+      const loading = this.loading;
+      loading.classList.add('is-ready');
+      setTimeout(() => loading.remove(), 420);
+      this.loading = null;
+      this.publishRenderInfo();
+    }
   };
+
+  publishRenderInfo() {
+    const webgpu = typeof navigator !== 'undefined' && navigator.gpu;
+    const status = document.querySelector('#engineInfo');
+    if (status) {
+      status.textContent = `Three.js · WebGL2${webgpu ? ' / WebGPU algılandı' : ''} · PBR/ACES`;
+    }
+  }
 }

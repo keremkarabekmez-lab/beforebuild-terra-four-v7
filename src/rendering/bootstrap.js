@@ -10,6 +10,7 @@ try {
 } catch (error) {
   console.error('Three.js başlatılamadı; mevcut WebGL/CPU uyumluluk motoru devam ediyor', error);
   document.querySelector('#terra-three-view')?.remove();
+  document.querySelector('#archviz-loading')?.remove();
   const canvas = document.querySelector('#view');
   if (canvas) canvas.style.display = 'block';
   window.__terraThreeAvailable = false;

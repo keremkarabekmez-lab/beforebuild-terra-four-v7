@@ -8,6 +8,7 @@ This report records runtime evidence for the implementation. It does not claim p
 
 - Preserved `index.html` as the active application and kept `BeforeBuild_V68_BACKUP.html` unchanged.
 - Added a Three.js 0.181.2 rendering layer with ACES Filmic tone mapping, sRGB output, PBR materials, shadow mapping, environment lighting and a reflector surface.
+- Added visible scene loading feedback and automatic Three.js context-loss fallback.
 - Preserved the existing custom WebGL/CPU fallback and package, navigation, floor, apartment, elevator, stair and sunlight controls.
 - Added a Vite production build.
 - Added geometry export verification for exterior, apartment, hallway, stair, elevator and street scenes.
@@ -20,7 +21,8 @@ This report records runtime evidence for the implementation. It does not claim p
 - Dependency audit: 0 vulnerabilities after the Vite update.
 - Geometry export `node export.cjs`: passed for the 7 exported mode sets.
 - Browser smoke page: loaded through the local Playwright MCP session.
-- Browser console: no application JavaScript errors observed; only a missing `/favicon.ico` 404 was reported.
+- Runtime screenshot: `docs/beforebuild-v7-runtime.png` captured at 1440×900 in Chromium.
+- Browser console: no application JavaScript errors observed after adding the data favicon.
 - Three.js status label: active in the loaded page.
 
 ## Partial
